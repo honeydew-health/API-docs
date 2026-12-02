@@ -14,6 +14,7 @@ includes:
   - job_titles
   - departments
   - absences
+  - tasks
   - errors
   - webhooks
 
