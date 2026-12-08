@@ -422,6 +422,14 @@
               </ul>
           </li>
           <li>
+            <a href="#tasks" class="toc-h1 toc-link" data-title="Tasks">Tasks</a>
+              <ul class="toc-list-h2">
+                  <li>
+                    <a href="#list-tasks" class="toc-h2 toc-link" data-title="List tasks">List tasks</a>
+                  </li>
+              </ul>
+          </li>
+          <li>
             <a href="#errors" class="toc-h1 toc-link" data-title="Errors">Errors</a>
           </li>
           <li>
@@ -1500,6 +1508,148 @@ You can view or generate a new API Key on your Engage account under Administrati
   </ul>
   See Administration > Preferences > Data API on your Engage Account to configure these settings.
 </aside>
+<h1 id='tasks'>Tasks</h1><h2 id='list-tasks'>List tasks</h2>
+<p><code>GET /api/v1/tasks</code></p>
+<div class="highlight"><pre class="highlight plaintext"><code>curl -X GET /api/v1/tasks?status=incomplete \
+  -H "Authorization: Bearer abc"
+</code></pre></div>
+<blockquote>
+<p>Example JSON Response:</p>
+</blockquote>
+<div class="highlight"><pre class="highlight plaintext"><code>[
+  {
+    "id": 123,
+    "type": "SickPayException",
+    "due_at": "2026-11-13",
+    "status": "incomplete",
+    "created_at": "2026-11-12 18:01:57",
+    "updated_at": "2026-11-12 18:01:57",
+    "completed_at": null,
+    "absence_id": 456,
+    "employee": {
+      "employee_id": "EMP123",
+      "first_name": "Joe",
+      "surname": "Bloggs",
+      "department_name": "Housekeeping BRO521"
+    }
+  }
+]
+</code></pre></div><h3 id='query-parameters'>Query Parameters</h3>
+<table><thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>type</td>
+<td>string</td>
+<td>Filter by task type. Valid values: <code>ReturnToWorkInterview</code>, <code>ReviewMeeting</code>, <code>ScheduleReviewMeeting</code>, <code>OhReferral</code>, <code>OutboundCall</code>, <code>UpdateSickPay</code>, <code>SickPayException</code></td>
+</tr>
+<tr>
+<td>status</td>
+<td>string</td>
+<td>Filter by task status. Valid values: <code>incomplete</code>, <code>complete</code>, <code>expired</code></td>
+</tr>
+<tr>
+<td>due_from</td>
+<td>date</td>
+<td>Tasks due on or after this date. Must be YYYY-MM-DD format.</td>
+</tr>
+<tr>
+<td>due_to</td>
+<td>date</td>
+<td>Tasks due on or before this date. Must be YYYY-MM-DD format.</td>
+</tr>
+</tbody></table>
+
+<aside class="notice notice-info">
+  All query parameters are optional. If no filters are provided, all tasks for the company are returned.
+</aside>
+<h3 id='response-fields'>Response Fields</h3>
+<table><thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>id</td>
+<td>integer</td>
+<td>Unique task identifier</td>
+</tr>
+<tr>
+<td>type</td>
+<td>string</td>
+<td>The task type (class name)</td>
+</tr>
+<tr>
+<td>due_at</td>
+<td>date</td>
+<td>The date the task is due</td>
+</tr>
+<tr>
+<td>status</td>
+<td>string</td>
+<td>Current status: <code>incomplete</code>, <code>complete</code>, or <code>expired</code></td>
+</tr>
+<tr>
+<td>created_at</td>
+<td>datetime</td>
+<td>When the task was created</td>
+</tr>
+<tr>
+<td>updated_at</td>
+<td>datetime</td>
+<td>When the task was last updated</td>
+</tr>
+<tr>
+<td>completed_at</td>
+<td>datetime</td>
+<td>When the task was completed (null if incomplete or expired)</td>
+</tr>
+<tr>
+<td>absence_id</td>
+<td>integer</td>
+<td>The associated absence ID</td>
+</tr>
+<tr>
+<td>employee</td>
+<td>object</td>
+<td>The employee associated with the task</td>
+</tr>
+</tbody></table>
+<h3 id='employee-object'>Employee Object</h3>
+<table><thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>employee_id</td>
+<td>string</td>
+<td>The employee&#39;s ID (not the internal database ID)</td>
+</tr>
+<tr>
+<td>first_name</td>
+<td>string</td>
+<td>Employee&#39;s first name</td>
+</tr>
+<tr>
+<td>surname</td>
+<td>string</td>
+<td>Employee&#39;s surname</td>
+</tr>
+<tr>
+<td>department_name</td>
+<td>string</td>
+<td>Name of the employee&#39;s current department</td>
+</tr>
+</tbody></table>
 <h1 id='errors'>Errors</h1>
 <p>The Engage API will return a HTTP 200 response code for all successful requests. You should check the response code to determine the success of each request.</p>
 
