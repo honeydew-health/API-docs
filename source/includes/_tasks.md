@@ -19,6 +19,7 @@ curl -X GET /api/v1/tasks?status=incomplete \
     "status": "incomplete",
     "created_at": "2026-11-12 18:01:57",
     "updated_at": "2026-11-12 18:01:57",
+    "completed_at": null,
     "absence_id": 456,
     "employee": {
       "employee_id": "EMP123",
@@ -53,6 +54,7 @@ due_at | date | The date the task is due
 status | string | Current status: `incomplete`, `complete`, or `expired`
 created_at | datetime | When the task was created
 updated_at | datetime | When the task was last updated
+completed_at | datetime | When the task was completed (null if incomplete or expired)
 absence_id | integer | The associated absence ID
 employee | object | The employee associated with the task
 
